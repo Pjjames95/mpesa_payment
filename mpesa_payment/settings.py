@@ -13,10 +13,12 @@ from pathlib import Path
 from dotenv import load_dotenv
 import os
 
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
 
 print("MPESA:", os.getenv("MPESA_SHORTCODE"))
+
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -31,11 +33,6 @@ SECRET_KEY = 'django-insecure-jhus-p*h8+b=!(ro@0ixe=&-*my$$sde_5o)!nzl6ca_j+n%71
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ["del-experiential-perplexingly.ngrok-free.dev", "localhost", "127.0.0.1"]
-
-
-# Application definition
-
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
@@ -44,10 +41,12 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'mpesa',
+    'corsheaders',
 
 ]
 
 MIDDLEWARE = [
+    'corsheaders.middleware.CorsMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -58,6 +57,17 @@ MIDDLEWARE = [
 ]
 
 ROOT_URLCONF = 'mpesa_payment.urls'
+
+ALLOWED_HOSTS = ['*']
+
+CSRF_TRUSTED_ORIGINS = [
+    'https://gauge-delivery-reference-undefined.trycloudflare.com',  
+]
+
+CORS_ALLOW_ORIGINS = [
+    "https://gauge-delivery-reference-undefined.trycloudflare.com",  
+    "http://localhost:3000",
+]
 
 TEMPLATES = [
     {
